@@ -241,7 +241,7 @@ Opzet profiel en uitvoerpunt
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># HRDatabase</span></span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>DB_PATH <span class="op">=</span> <span class="st">"data/WBI2017_Westerschelde_30-4_v03.sqlite"</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>hrdatabase <span class="op">=</span> pydra.HRDatabase(DB_PATH)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>hrdatabase <span class="op">=</span> pydra.HRDatabase(DB_PATH, scenario<span class="op">=</span><span class="st">"WBI2017"</span>)</span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Maak nieuw uitvoerpunt aan met standaard settings</span></span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>location <span class="op">=</span> hrdatabase.create_location(<span class="st">"WS_1_30-4_dk_00002"</span>)</span>
@@ -261,18 +261,19 @@ model_uncertainty_wave_height_steps = 5.0
 model_uncertainty_wave_period_steps = 5.0
 periods_block_duration         = 360.0
 region                         = 5.0
+scenario                       = WBI2017
 sea                            = 11.0
-sea_level_probability_point1   = Zeewaterstand/Vlissingen/CondPovVlissingen_12u_zichtjaar2017_metOnzHeid.txt
-sea_level_probability_point2   = Zeewaterstand/Hansweert/CondPovHansweert_12u_zichtjaar2017_metOnzHeid.txt
-sea_level_probability_point3   = Zeewaterstand/Vlissingen virtueel/CondPovVlissingen-Additional_12u_zichtjaar2017_metOnzHeid.txt
+sea_level_probability_point1   = WBI2017/Zeewaterstand/Vlissingen/CondPovVlissingen_12u_zichtjaar2017_metOnzHeid.txt
+sea_level_probability_point2   = WBI2017/Zeewaterstand/Hansweert/CondPovHansweert_12u_zichtjaar2017_metOnzHeid.txt
+sea_level_probability_point3   = WBI2017/Zeewaterstand/Vlissingen virtueel/CondPovVlissingen-Additional_12u_zichtjaar2017_metOnzHeid.txt
 sea_level_rise                 = 0.0
-sigma_function                 = Sigmafunctie/Westerschelde/VS_sigmafunctie_WS_2017.txt
+sigma_function                 = WBI2017/Sigmafunctie/Westerschelde/VS_sigmafunctie_WS_2017.txt
 u_max                          = 55.0
 u_repair                       = True
 u_step                         = 1.0
 watersystem                    = WaterSystem.WESTERN_SCHELDT
-wind_direction_probability     = Windrichting/Westerschelde/KansenWindrichting_WS_2017.txt
-wind_speed_probability         = Windsnelheid/Vlissingen/Ovkanswind_Vlissingen_2017_metOnzHeid.txt
+wind_direction_probability     = WBI2017/Windrichting/Westerschelde/KansenWindrichting_WS_2017.txt
+wind_speed_probability         = WBI2017/Windsnelheid/Vlissingen/Ovkanswind_Vlissingen_2017_metOnzHeid.txt
 x_coordinate                   = 38672
 y_coordinate                   = 383394</code></pre>
 </div>
@@ -292,7 +293,7 @@ y_coordinate                   = 383394</code></pre>
 <div id="f30a0495" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>location.get_profile()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
-<pre><code>&lt;pydra_core.location.profile.profile.Profile at 0x257d0bc3a10&gt;</code></pre>
+<pre><code>&lt;pydra_core.location.profile.profile.Profile at 0x1d6af243a10&gt;</code></pre>
 </div>
 </div>
 <p>Je kan een profiel overschrijven door de <i>set_profile(Profile)</i> opnieuw te gebruiken. Je kan een profiel verwijderen door <i>remove_profile()</i> aan te roepen.</p>

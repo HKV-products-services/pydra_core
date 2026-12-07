@@ -174,15 +174,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="pydra_core.HRDatabase" class="level1">
 <h1>HRDatabase</h1>
-<div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>HRDatabase(<span class="va">self</span>, database_path)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>HRDatabase(<span class="va">self</span>, database_path, scenario<span class="op">=</span>DEFAULT_SCENARIO)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>HRDatabase class</p>
 <section id="attributes" class="level2 doc-section doc-section-attributes">
 <h2 class="doc-section doc-section-attributes anchored" data-anchor-id="attributes">Attributes</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 32%">
-<col style="width: 10%">
-<col style="width: 57%">
+<col style="width: 13%">
+<col style="width: 4%">
+<col style="width: 81%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -201,6 +201,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>locationnames, list</td>
 <td></td>
 <td>List with all location names in the database</td>
+</tr>
+<tr class="odd">
+<td>scenario, Scenario</td>
+<td></td>
+<td>Scenario of the statistics and settings of all locations (‘get_settings’, ‘create_location’ and a calculation of the whole database); BOI2023 by default</td>
 </tr>
 </tbody>
 </table>

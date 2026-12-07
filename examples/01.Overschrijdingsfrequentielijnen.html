@@ -220,7 +220,7 @@ HRDatabase
 </h3>
 <p>Met de HR database maken we een <i>HRDatabase</i> aan. Dit object beheert alle locaties in de HR database en helpt om batch berekeningen te maken.</p>
 <div id="1cc0693b" class="cell" data-execution_count="3">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>hrdatabase <span class="op">=</span> pydra.HRDatabase(DB_PATH)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>hrdatabase <span class="op">=</span> pydra.HRDatabase(DB_PATH, scenario<span class="op">=</span><span class="st">"WBI2017"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Eén van de functies van een <i>HRDatabase</i> object is het uitlezen van de namen van alle uitvoerpunten.</p>
 <div id="3df5cc0d" class="cell" data-execution_count="4">
@@ -237,7 +237,7 @@ HRDatabase
 <h3 class="anchored">
 Settings
 </h3>
-<p>Met het <i>HRDatabase</i> maken we een <i>Settings</i> object aan voor het HR-uitvoerpunt ‘WS_1_30-4_dk_00002’. Het <i>Settings</i> object is voor Pydra hetzelfde als het ‘invoer.hyd’ bestand voor Hydra-NL is.</p>
+<p>Met het <i>HRDatabase</i> maken we een <i>Settings</i> object aan voor het HR-uitvoerpunt ‘WS_1_30-4_dk_00002’. Het <i>Settings</i> object is voor Pydra hetzelfde als het ‘invoer.hyd’ bestand voor Hydra-NL is. De statistiek volgt uit het scenario van de <i>HRDatabase</i>: standaard <i>BOI2023</i> (BOI2023_2035 van Hydra-NL 2.9.2). Deze database is een WBI2017-database, daarom is hierboven <i>scenario=“WBI2017”</i> gekozen.</p>
 <div id="b5ba5e40" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>settings <span class="op">=</span> hrdatabase.get_settings(<span class="st">"WS_1_30-4_dk_00002"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
@@ -256,18 +256,19 @@ model_uncertainty_wave_height_steps = 5.0
 model_uncertainty_wave_period_steps = 5.0
 periods_block_duration         = 360.0
 region                         = 5.0
+scenario                       = WBI2017
 sea                            = 11.0
-sea_level_probability_point1   = Zeewaterstand/Vlissingen/CondPovVlissingen_12u_zichtjaar2017_metOnzHeid.txt
-sea_level_probability_point2   = Zeewaterstand/Hansweert/CondPovHansweert_12u_zichtjaar2017_metOnzHeid.txt
-sea_level_probability_point3   = Zeewaterstand/Vlissingen virtueel/CondPovVlissingen-Additional_12u_zichtjaar2017_metOnzHeid.txt
+sea_level_probability_point1   = WBI2017/Zeewaterstand/Vlissingen/CondPovVlissingen_12u_zichtjaar2017_metOnzHeid.txt
+sea_level_probability_point2   = WBI2017/Zeewaterstand/Hansweert/CondPovHansweert_12u_zichtjaar2017_metOnzHeid.txt
+sea_level_probability_point3   = WBI2017/Zeewaterstand/Vlissingen virtueel/CondPovVlissingen-Additional_12u_zichtjaar2017_metOnzHeid.txt
 sea_level_rise                 = 0.0
-sigma_function                 = Sigmafunctie/Westerschelde/VS_sigmafunctie_WS_2017.txt
+sigma_function                 = WBI2017/Sigmafunctie/Westerschelde/VS_sigmafunctie_WS_2017.txt
 u_max                          = 55.0
 u_repair                       = True
 u_step                         = 1.0
 watersystem                    = WaterSystem.WESTERN_SCHELDT
-wind_direction_probability     = Windrichting/Westerschelde/KansenWindrichting_WS_2017.txt
-wind_speed_probability         = Windsnelheid/Vlissingen/Ovkanswind_Vlissingen_2017_metOnzHeid.txt
+wind_direction_probability     = WBI2017/Windrichting/Westerschelde/KansenWindrichting_WS_2017.txt
+wind_speed_probability         = WBI2017/Windsnelheid/Vlissingen/Ovkanswind_Vlissingen_2017_metOnzHeid.txt
 x_coordinate                   = 38672
 y_coordinate                   = 383394</code></pre>
 </div>
