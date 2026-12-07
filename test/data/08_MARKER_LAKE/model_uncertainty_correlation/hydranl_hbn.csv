@@ -1,0 +1,6 @@
+Location,ResultVariable,ModelUncertainty,ReturnPeriod,Value
+MM_2_13-8_dk_01411,hbn,True,10,1.278
+MM_2_13-8_dk_01411,hbn,True,100,1.644
+MM_2_13-8_dk_01411,hbn,True,1000,2.025
+MM_2_13-8_dk_01411,hbn,True,10000,2.442
+MM_2_13-8_dk_01411,hbn,True,100000,2.903

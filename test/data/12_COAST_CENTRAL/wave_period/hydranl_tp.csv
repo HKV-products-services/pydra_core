@@ -1,0 +1,11 @@
+Location,ResultVariable,ModelUncertainty,ReturnPeriod,Value
+HK_1_13-2_dk_00016,tp,False,10,10.4
+HK_1_13-2_dk_00016,tp,False,100,11.811
+HK_1_13-2_dk_00016,tp,False,1000,12.972
+HK_1_13-2_dk_00016,tp,False,10000,13.688
+HK_1_13-2_dk_00016,tp,False,100000,14.157
+HK_1_13-2_dk_00016,tp,True,10,10.72
+HK_1_13-2_dk_00016,tp,True,100,12.35
+HK_1_13-2_dk_00016,tp,True,1000,13.829
+HK_1_13-2_dk_00016,tp,True,10000,15.045
+HK_1_13-2_dk_00016,tp,True,100000,16.16

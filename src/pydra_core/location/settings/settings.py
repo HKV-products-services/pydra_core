@@ -1,18 +1,83 @@
 import numbers
-import numpy as np
 import sqlite3
+import warnings
 
 from pathlib import Path
 from shapely.geometry import Point, shape
 
 from ...common.common import CommonFunctions
-from ...common.enum import WaterSystem
+from ...common.enum import Scenario, WaterSystem
 from ...io.calculation_settings_reader import CalculationSettingsReader
+
+
+DEFAULT_SCENARIO = Scenario.BOI2023
+
+# Databases created from this year on are probably BOI2023 databases (B2035), older ones WBI databases. The creation
+# date is only a hint: it is not tied to the statistics, so it does not choose the scenario.
+BOI_CREATION_YEAR = 2022
+
+
+def _creation_year(creation_date: str | None) -> int | None:
+    """
+    Return the year of 'General.CreationDate'.
+
+    The databases use 'YYYY-MM-DD HH:MM' as well as 'DD-MM-YYYY HH:MM:SS' (sometimes cut off).
+
+    Parameters
+    ----------
+    creation_date : str | None
+        The creation date of the database
+
+    Returns
+    -------
+    int | None
+        The year, None if the date cannot be read
+    """
+    if not isinstance(creation_date, str):
+        return None
+    parts = creation_date.strip().split(" ")[0].split("-")
+    if len(parts) != 3 or not all(part.isdigit() for part in parts):
+        return None
+    if len(parts[0]) == 4:
+        return int(parts[0])
+    if len(parts[2]) == 4:
+        return int(parts[2])
+    return None
+
+
+def _check_scenario_against_creation_date(scenario: Scenario, creation_date: str | None, database_path: str) -> None:
+    """
+    Warn if the creation date of the database does not fit the scenario.
+
+    Parameters
+    ----------
+    scenario : Scenario
+        The chosen scenario
+    creation_date : str | None
+        The creation date of the database ('General.CreationDate')
+    database_path : str
+        Path to the database, for the message
+    """
+    year = _creation_year(creation_date)
+    if year is None:
+        return
+    if scenario == Scenario.WBI2017 and year >= BOI_CREATION_YEAR:
+        expected = Scenario.BOI2023
+    elif scenario == Scenario.BOI2023 and year < BOI_CREATION_YEAR:
+        expected = Scenario.WBI2017
+    else:
+        return
+    warnings.warn(
+        f"The database '{Path(database_path).name}' was created in {year}, so it is probably a {expected} database, but the scenario is '{scenario}'. Check the scenario.",
+        UserWarning,
+        stacklevel=3,
+    )
 
 
 class Settings:
     # Non Hydra-NL related
     watersystem = None
+    scenario = None  # The set of statistics and settings in 'calculation_settings.sqlite' (Scenario)
 
     # Hydra-NL settings (Hydra-NL naming convention in comments)
     # Location-specific settings
@@ -61,6 +126,7 @@ class Settings:
     europoort_barrier_mu = None  # MU
     europoort_barrier_sigma = None  # SIGMA
     europoort_barrier_alfa = None  # ALFA
+    europoort_barrier_closing_function = None  # Closing function of the barrier, used when the database has none
 
     # Wave form (discharge (q) and lake level (a))
     base_duration = None  # BASISDUUR
@@ -130,7 +196,7 @@ class Settings:
     # Wind-Sea level probability (for lower rivers/VZM)
     wind_sea_level_probability = None  # PWINDWESTNM
 
-    def __init__(self, hrdlocation: str, database_path: str):
+    def __init__(self, hrdlocation: str, database_path: str, scenario: Scenario | str = DEFAULT_SCENARIO):
         """
         Init a Settings object for a location and database
 
@@ -140,17 +206,29 @@ class Settings:
             The HRDLocation
         database_path : str
             Path to the database
+        scenario : Scenario | str, optional
+            The scenario of the statistics and settings, a Scenario or its name (e.g. 'WBI2017'); BOI2023 by default. A
+            UserWarning follows if the creation date of the database does not fit the scenario (only a hint).
         """
+        # An unknown scenario would give a Settings without statistics, so it is an error (ValueError)
+        scenario = Scenario(scenario)
+
         # Save info
         self.location = hrdlocation
         self.database_path = database_path
+        self.scenario = scenario
 
         # Obtain the x, y coordinates and the water system
         con = sqlite3.connect(database_path)
         self.x_coordinate = int(con.execute(f"SELECT XCoordinate FROM HRDLocations WHERE Name = '{hrdlocation}'").fetchone()[0])
         self.y_coordinate = int(con.execute(f"SELECT YCoordinate FROM HRDLocations WHERE Name = '{hrdlocation}'").fetchone()[0])
         self.watersystem = WaterSystem(con.execute("SELECT GeneralId FROM General").fetchone()[0])
+        try:
+            creation_date = con.execute("SELECT CreationDate FROM General").fetchone()[0]
+        except sqlite3.OperationalError:
+            creation_date = None
         con.close()
+        _check_scenario_against_creation_date(scenario, creation_date, database_path)
 
         # Watersystem specific settings
         if CommonFunctions.is_lower_rivier(self.watersystem):
@@ -162,7 +240,7 @@ class Settings:
 
         # Obtain and set settings
         with CalculationSettingsReader() as database:
-            settings = database.get_settings(self.watersystem)
+            settings = database.get_settings(self.watersystem, self.scenario.value)
 
         # Loop through settings
         for _, row in settings.iterrows():
@@ -183,7 +261,7 @@ class Settings:
         if sub_area is not self.watersystem:
             self.watersystem = sub_area
             with CalculationSettingsReader() as database:
-                settings = database.get_settings(self.watersystem)
+                settings = database.get_settings(self.watersystem, self.scenario.value)
             for _, row in settings.iterrows():
                 key = row["SettingName"]
                 if isinstance(key, str) and key.lower() in ["wind_speed_probability", "sigma_function"]:
@@ -248,7 +326,7 @@ class Settings:
             # Obtain table
             with CalculationSettingsReader() as database:
                 refpoints = database.get_sea_level_statistic_points(self.watersystem)
-                subsystems = database.get_sea_level_sub_systems(self.watersystem)
+                subsystems = database.get_sea_level_sub_systems(self.watersystem, self.scenario.value)
 
             # Determine the subregion
             if CommonFunctions.position_from_line(
@@ -280,7 +358,7 @@ class Settings:
             # Obtain table
             with CalculationSettingsReader() as database:
                 refpoints = database.get_sea_level_statistic_points(self.watersystem)
-                subsystems = database.get_sea_level_sub_systems(self.watersystem)
+                subsystems = database.get_sea_level_sub_systems(self.watersystem, self.scenario.value)
 
             # Determine the subregion
             if CommonFunctions.position_from_line(
@@ -329,14 +407,10 @@ class Settings:
 
         # Western scheldt
         elif self.watersystem in [WaterSystem.WESTERN_SCHELDT]:
-            # Set sea level points
-            subsystem = np.array(
-                [
-                    "Zeewaterstand/Vlissingen/CondPovVlissingen_12u_zichtjaar2017_metOnzHeid.txt",
-                    "Zeewaterstand/Hansweert/CondPovHansweert_12u_zichtjaar2017_metOnzHeid.txt",
-                    "Zeewaterstand/Vlissingen virtueel/CondPovVlissingen-Additional_12u_zichtjaar2017_metOnzHeid.txt",
-                ]
-            )
+            # One subsystem for the whole Western Scheldt
+            with CalculationSettingsReader() as database:
+                subsystems = database.get_sea_level_sub_systems(self.watersystem, self.scenario.value)
+            subsystem = subsystems.loc[1].to_numpy()
 
         # Not implemented
         else:
@@ -359,7 +433,8 @@ class Settings:
         # Supress GDAL error if fiona is not required
         import fiona as fn
 
-        # Read from shape (MSTAP, MU, SIGMA, ALFA, QSTAP_Maas, QSTAP_rijn)
+        # The zone and the steps (MSTAP, QSTAP_Maas, QSTAP_rijn) from the shape, MU, SIGMA and ALFA per zone and
+        # scenario from 'EuropoortBarrierZones'
         PATH = (Path(__file__).resolve().parent.parent / ".." / "data" / "settings" / "lower_river_settings.shp").resolve()
 
         with fn.open(PATH, "r") as shp:
@@ -375,9 +450,11 @@ class Settings:
                 if point.within(geometry):
                     # Read settings
                     self.m_step = feature["properties"]["m_step"]
-                    self.europoort_barrier_mu = feature["properties"]["ep_mu"]
-                    self.europoort_barrier_sigma = feature["properties"]["ep_sigma"]
-                    self.europoort_barrier_alfa = feature["properties"]["ep_alpha"]
+                    with CalculationSettingsReader() as database:
+                        epsilon = database.get_europoort_barrier_zone(feature["properties"]["number"], self.scenario.value)
+                    self.europoort_barrier_mu = epsilon["Mu"]
+                    self.europoort_barrier_sigma = epsilon["Sigma"]
+                    self.europoort_barrier_alfa = epsilon["Alfa"]
                     if self.watersystem in [
                         WaterSystem.RHINE_TIDAL,
                         WaterSystem.EUROPOORT,

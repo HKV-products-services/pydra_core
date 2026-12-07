@@ -1,0 +1,66 @@
+;------------algemeen------------
+USERNAME                     = 'pydra'
+VERSIE                       = '2.9'
+RELEASEDATUM                 = ''
+DATBER                       = '<DATE>'
+DBRVWTYPE                    = 1
+DBRVW                        = '<REPO>\test\data\11_COAST_NORTH\DEMO_HollandseKust.sqlite'
+ODBCRVW                      = 'pydra_sea_c15_sub_HK_3_hd02-00005'
+ODBCAANMAKEN                 = JA
+REGIO                        = 5
+LOCATIE                      = 'HK_3_hd02-00005'
+XCOORDINAAT                  = 96902
+YCOORDINAAT                  = 497794
+UITVOERBESTAND               = '<RUN>\uitvoer.html'
+OVERZICHTNM                  = 'overzicht.txt'
+MEMO                         = ''
+ZEE                          = 10
+MMAX                         = 7.0
+MSTAP                        = 0.1
+ZWS_STIJGING                 = 0.0
+UMAX                         = 55.0
+USTAP                        = 1.0
+MASTER                       = NEE
+USER                         = 0
+KLIMAATSCENARIO              = 0
+REP_ALLEEN_U                 = NEE
+H_VERHOGING                  = 0
+BEHEERRUIMTE                 = NEE
+;-----------criterium------------
+BERTYPE                      = 6
+FREQ                         = 0.1
+FREQ                         = 0.01
+FREQ                         = 0.001
+FREQ                         = 0.0001
+FREQ                         = 1e-05
+XTRASTEUNPUNTEN_U            = 0
+XTRASTEUNPUNTEN_M            = 0
+HULPDIJKENMETHODE            = 0
+HULPDIJKENNM                 = '<HYDRANL>\data\invoer\Restant\hulpgolfhoogtes.txt'
+TABEL_FYSICA                 = NEE
+STAP_HULPDIJKEN              = 0.1
+FACTOR_TP_TM                 = 1.1
+;-----------aanvulling-----------
+BEREKENENILLUSTRATIEPUNTEN   = NEE
+L_UIT_RTKDF                  = NEE
+L_UIT_MT                     = NEE
+L_UIT_UT                     = NEE
+UITMMIN                      = 3.0
+UITMMAX                      = 5.0
+UITMSTAP                     = 0.1
+UITUMIN                      = 20
+UITUMAX                      = 40
+UITUSTAP                     = 2
+;-------------onzekerheden-----------
+ONZ_WATERSTAND               = NEE
+ONZ_GOLFHOOGTE               = NEE
+ONZ_GOLFPERIODE              = NEE
+;-------statistiekbestanden------
+STAT_ONZ                     = JA
+NPERIODENWHJ                 = 360
+OVKANSM_HOEKPUNT1            = '<REPO>\src\pydra_core\data\statistics\Zeewaterstand\Hoek van Holland\CondPovHoekvanHolland_12u_zichtjaar2017_metOnzHeid.txt'
+OVKANSM_HOEKPUNT2            = '<REPO>\src\pydra_core\data\statistics\Zeewaterstand\IJmuiden\CondPovIJmuiden_12u_zichtjaar2017_metOnzHeid.txt'
+OVKANSM_HOEKPUNT3            = '<REPO>\src\pydra_core\data\statistics\Zeewaterstand\Den Helder\CondPovDenHelder_12u_zichtjaar2017_metOnzHeid.txt'
+OVKANSU                      = '<REPO>\src\pydra_core\data\statistics\Windsnelheid\IJmuiden\Ovkanswind_IJmuiden_2017_metOnzHeid.txt'
+SIGMAFUNCTIE                 = '<REPO>\src\pydra_core\data\statistics\Sigmafunctie\Hollandse Kust Midden\VS_sigmafunctie_Kust_Midden_2017.txt'
+KANSENRICHTING               = '<REPO>\src\pydra_core\data\statistics\Windrichting\Hollandse Kust\KansenWindrichting_Kust_2017.txt'

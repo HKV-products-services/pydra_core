@@ -1,0 +1,88 @@
+; Input of the Hydra-NL reference in hbn_hydranl.csv (issue #1, C1: foreshore minimum step size 0.5 m).
+; Run headless on 2026-11-12: <HYDRANL>\bin\Rekenhart_Zoet.exe "<RUN>\invoer.hyd", with the working directory <RUN>.
+; Hydra-NL 2.9, Dam and Foreshore module 20.1.2.717, Wave overtopping at dikes 23.1.2.0.
+; Settings as pydra_core for this location: WBI2017 statistics with statistical uncertainty, no model uncertainty,
+; Tp = 1.1 * Tspec for the foreshore (PIEKPERIODE_SWAN = NEE, FACTOR_TM_TP = 1.1).
+; The same input without foreshore (test/data/hydranl_results.xlsx profile) reproduces 3.103 / 4.183 / 5.224 / 6.107 / 6.937.
+; Paths: <REPO> = this repository, <HYDRANL> = a local Hydra-NL 2.9 installation, <RUN> = the run folder.
+;------------algemeen------------
+USERNAME                     = 'pydra'
+VERSIE                       = '2.9'
+RELEASEDATUM                 = ''
+DATBER                       = '12-11-2026 11:17:37'
+DBRVWTYPE                    = 1
+DBRVW                        = '<REPO>\test\data\07_IJSSEL_LAKE\WBI2017_IJsselmeer_7-2_v02.sqlite'
+ODBCRVW                      = 'pydra_c1'
+ODBCAANMAKEN                 = JA
+REGIO                        = 3
+LOCATIE                      = 'YM_2_7-2_dk_00669'
+XCOORDINAAT                  = 168864
+YCOORDINAAT                  = 524213
+UITVOERBESTAND               = '<RUN>\uitvoer.html'
+FACTOR_TP_TM                 = 1.1
+PROFIEL                      = '<RUN>\profile.prfl'
+OVERZICHTNM                  = 'overzicht.txt'
+MEMO                         = ''
+MEER                         = 0
+MMIN                         = -0.4
+MMAX                         = 2.2
+MSTAP                        = 0.05
+MAFTOP                       = 2.2
+MEERPEIL_STIJGING            = 0
+DISCRSTAPAFVMP               = 12
+UMAX                         = 50
+MASTER                       = NEE
+USER                         = 0
+KLIMAATSCENARIO              = 0
+H_VERHOGING                  = 0
+REPAREER_M                   = JA
+;------------criterium------------
+BERTYPE                      = 1
+FREQ                         = 0.1
+FREQ                         = 0.01
+FREQ                         = 0.001
+FREQ                         = 0.0001
+FREQ                         = 1e-05
+FALEN                        = 1
+QCR                          = 0.01
+XTRASTEUNPUNTEN              = 0
+HULPDIJKENMETHODE            = 0
+TABEL_FYSICA                 = NEE
+TRANSPOTWIND                 = '<HYDRANL>\data\invoer\Restant\Up2U\Up2U10capped_Bretschneider.dat'
+PIEKPERIODE_SWAN             = NEE
+FACTOR_TM_TP                 = 1.1
+WINDINVLOED                  = NEE
+;------------aanvullingen------------
+BEREKENENILLUSTRATIEPUNTEN   = NEE
+UITRDK                       = NEE
+UITMK                        = NEE
+UITWK                        = NEE
+UITWR                        = NEE
+UITWRK                       = NEE
+UITGEG                       = NEE
+UITMMIN                      = -0.4
+UITMMAX                      = 1.8
+UITMSTAP                     = 0.1
+UITWMIN                      = 0
+UITWMAX                      = 40
+UITWSTAP                     = 4
+;------------onzekerheden----------
+ONZ_WATERSTAND               = NEE
+ONZ_GOLFHOOGTE               = NEE
+ONZ_GOLFPERIODE              = NEE
+;------------statistiek------------
+STAT_ONZ                     = JA
+NUNIEKEGEGEVENSBLOKKEN       = 1
+------------
+NGEGEVENSBLOK                = 6
+OVKANSM                      = '<HYDRANL>\data\invoer\Meerpeil\IJsselmeer\Ovkans_IJsselmeer_piekmeerpeil_2017_metOnzHeid.txt'
+OVKANSU                      = '<HYDRANL>\data\invoer\Windsnelheid\Schiphol\Ovkanswind_Schiphol_16sectoren_2017_metWindDrag_metOnzHeid.txt'
+KANSRNM                      = '<HYDRANL>\data\invoer\Windrichting\Schiphol\Richtingskansen_Schiphol_2017.txt'
+KANSDNM                      = '<HYDRANL>\data\invoer\Restant\kansstormduur.txt'
+PW                           = 0
+TDMNM                        = '<HYDRANL>\data\invoer\Topduur\IJsselmeer\Topduur_IJsselmeer_2017.txt'
+BASISDUUR                    = 30
+BLOKDUUR                     = 12
+IFHM                         = 100
+IFBM                         = 100
+TEKST                        = ''
