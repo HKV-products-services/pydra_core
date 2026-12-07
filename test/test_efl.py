@@ -34,7 +34,9 @@ def test_exceedance_frequency_lines():
         print_time(f"Testing: {ws}")
 
         # Load HRDatabase and location
-        hrd = HRDatabase(path / "data" / ws / ws_df.iloc[0]["HRDatabase"])
+        hrd = HRDatabase(
+            path / "data" / ws / ws_df.iloc[0]["HRDatabase"], scenario="WBI2017"
+        )
         settings = hrd.get_settings(ws_df.iloc[0]["HRLocation"])
         loc = hrd.create_location(settings)
 

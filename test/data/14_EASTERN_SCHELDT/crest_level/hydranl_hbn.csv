@@ -1,0 +1,11 @@
+Location,ResultVariable,ModelUncertainty,ReturnPeriod,Value
+OS_3_kw07-00004,hbn,False,10,2.951
+OS_3_kw07-00004,hbn,False,100,3.09
+OS_3_kw07-00004,hbn,False,1000,3.176
+OS_3_kw07-00004,hbn,False,10000,3.254
+OS_3_kw07-00004,hbn,False,100000,3.863
+OS_3_kw07-00004,hbn,True,10,3.075
+OS_3_kw07-00004,hbn,True,100,3.322
+OS_3_kw07-00004,hbn,True,1000,3.55
+OS_3_kw07-00004,hbn,True,10000,3.787
+OS_3_kw07-00004,hbn,True,100000,4.08

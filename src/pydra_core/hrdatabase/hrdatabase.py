@@ -3,10 +3,10 @@ import warnings
 
 from typing import List, Union
 
-from ..common.enum import WaterSystem
+from ..common.enum import Scenario, WaterSystem
 from ..io.hrdatabase_reader import HRDReader
 from ..location.location import Location
-from ..location.settings.settings import Settings
+from ..location.settings.settings import DEFAULT_SCENARIO, Settings
 
 
 class HRDatabase:
@@ -19,11 +19,17 @@ class HRDatabase:
         Water system of the dike trajectory
     locationnames, list
         List with all location names in the database
+    scenario, Scenario
+        Scenario of the statistics and settings of all locations ('get_settings', 'create_location' and a
+        calculation of the whole database); BOI2023 by default
     """
 
-    def __init__(self, database_path: str) -> None:
+    def __init__(self, database_path: str, scenario: Scenario | str = DEFAULT_SCENARIO) -> None:
         # Connect to the database
         self.database_path = database_path
+
+        # Scenario of the statistics and settings, also for a calculation of all locations (ValueError if unknown)
+        self.scenario = Scenario(scenario)
 
         # Check if path exists
         if not os.path.exists(self.database_path):
@@ -81,7 +87,7 @@ class HRDatabase:
         # Check if the hrdlocation exists
         if self.check_location(hrdlocation):
             # Return the settings
-            return Settings(hrdlocation, self.database_path)
+            return Settings(hrdlocation, self.database_path, self.scenario)
 
         # Otherwise, raise an exception
         else:

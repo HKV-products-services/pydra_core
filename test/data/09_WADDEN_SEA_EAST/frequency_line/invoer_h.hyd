@@ -1,0 +1,66 @@
+;------------algemeen------------
+USERNAME                     = 'pydra'
+VERSIE                       = '2.9'
+RELEASEDATUM                 = ''
+DATBER                       = '<DATE>'
+DBRVWTYPE                    = 1
+DBRVW                        = '<REPO>\test\data\09_WADDEN_SEA_EAST\WBI2017_Waddenzee_Oost_1-1_1-2_v03.sqlite'
+ODBCRVW                      = 'pydra_sea_c15_09_h'
+ODBCAANMAKEN                 = JA
+REGIO                        = 5
+LOCATIE                      = 'WZ_1_1-2_dk_00013'
+XCOORDINAAT                  = 208002
+YCOORDINAAT                  = 609787
+UITVOERBESTAND               = '<RUN>\uitvoer.html'
+OVERZICHTNM                  = 'overzicht.txt'
+MEMO                         = ''
+ZEE                          = 9
+MMAX                         = 8.5
+MSTAP                        = 0.1
+ZWS_STIJGING                 = 0.0
+UMAX                         = 55.0
+USTAP                        = 1.0
+MASTER                       = NEE
+USER                         = 0
+KLIMAATSCENARIO              = 0
+REP_ALLEEN_U                 = NEE
+H_VERHOGING                  = 0
+BEHEERRUIMTE                 = NEE
+;-----------criterium------------
+BERTYPE                      = 0
+FREQ                         = 0.1
+FREQ                         = 0.01
+FREQ                         = 0.001
+FREQ                         = 0.0001
+FREQ                         = 1e-05
+XTRASTEUNPUNTEN_U            = 0
+XTRASTEUNPUNTEN_M            = 0
+HULPDIJKENMETHODE            = 0
+HULPDIJKENNM                 = '<HYDRANL>\data\invoer\Restant\hulpdijken.txt'
+TABEL_FYSICA                 = NEE
+STAP_HULPDIJKEN              = 0.1
+FACTOR_TP_TM                 = 1.1
+;-----------aanvulling-----------
+BEREKENENILLUSTRATIEPUNTEN   = NEE
+L_UIT_RTKDF                  = NEE
+L_UIT_MT                     = NEE
+L_UIT_UT                     = NEE
+UITMMIN                      = 3.0
+UITMMAX                      = 5.0
+UITMSTAP                     = 0.1
+UITUMIN                      = 20
+UITUMAX                      = 40
+UITUSTAP                     = 2
+;-------------onzekerheden-----------
+ONZ_WATERSTAND               = NEE
+ONZ_GOLFHOOGTE               = NEE
+ONZ_GOLFPERIODE              = NEE
+;-------statistiekbestanden------
+STAT_ONZ                     = JA
+NPERIODENWHJ                 = 360
+OVKANSM_HOEKPUNT1            = '<REPO>\src\pydra_core\data\statistics\Zeewaterstand\Huibertgat\CondPovHuibertgat_12u_zichtjaar2017_metOnzHeid.txt'
+OVKANSM_HOEKPUNT2            = '<REPO>\src\pydra_core\data\statistics\Zeewaterstand\Lauwersoog\CondPovLauwersoog_12u_zichtjaar2017_metOnzHeid.txt'
+OVKANSM_HOEKPUNT3            = '<REPO>\src\pydra_core\data\statistics\Zeewaterstand\West-Terschelling\CondPovWestTerschelling_12u_zichtjaar2017_metOnzHeid.txt'
+OVKANSU                      = '<REPO>\src\pydra_core\data\statistics\Windsnelheid\West-Terschelling\Ovkanswind_West Terschelling_2017_metOnzHeid.txt'
+SIGMAFUNCTIE                 = '<REPO>\src\pydra_core\data\statistics\Sigmafunctie\Waddenzee Oost\VS_sigmafunctie_WZ_oost_2017.txt'
+KANSENRICHTING               = '<REPO>\src\pydra_core\data\statistics\Windrichting\Waddenzee\KansenWindrichting_WZ_2017.txt'

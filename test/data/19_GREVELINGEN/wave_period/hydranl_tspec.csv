@@ -1,0 +1,11 @@
+Location,ResultVariable,ModelUncertainty,ReturnPeriod,Value
+25-04_0001_1_GM_dp077.2,tspec,False,10,3.253
+25-04_0001_1_GM_dp077.2,tspec,False,100,3.57
+25-04_0001_1_GM_dp077.2,tspec,False,1000,3.842
+25-04_0001_1_GM_dp077.2,tspec,False,10000,4.091
+25-04_0001_1_GM_dp077.2,tspec,False,100000,4.321
+25-04_0001_1_GM_dp077.2,tspec,True,10,3.697
+25-04_0001_1_GM_dp077.2,tspec,True,100,4.223
+25-04_0001_1_GM_dp077.2,tspec,True,1000,4.651
+25-04_0001_1_GM_dp077.2,tspec,True,10000,5.009
+25-04_0001_1_GM_dp077.2,tspec,True,100000,5.347

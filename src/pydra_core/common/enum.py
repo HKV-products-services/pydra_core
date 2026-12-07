@@ -61,3 +61,46 @@ class WaveShapeType(Enum):
 
     DISCHARGE = 0
     LAKE_LEVEL = 1
+
+
+class Scenario(str, Enum):
+    """
+    The scenarios of the statistics and settings in 'calculation_settings.sqlite'.
+
+    A scenario is a set of statistics (discharge, lake level, sea level, wind)
+    and calculation settings. WBI2017 is the statistics of the WBI2017
+    assessment; BOI2023 is the statistics of BOI2023 for the year 2035
+    (BOI2023_2035 of Hydra-NL 2.9.2). As a str enum, the plain name (e.g.
+    'BOI2023') can be used wherever a Scenario is expected.
+    """
+
+    WBI2017 = "WBI2017"
+    BOI2023 = "BOI2023"
+
+    @classmethod
+    def _missing_(cls, value: object) -> None:
+        """
+        Raise an error with the valid scenarios for an unknown name.
+
+        Parameters
+        ----------
+        value : object
+            The unknown name
+
+        Raises
+        ------
+        ValueError
+            Always: the name is not a scenario
+        """
+        raise ValueError(f"[ERROR] Unknown scenario '{value}', choose one of {[scenario.value for scenario in cls]}.")
+
+    def __str__(self) -> str:
+        """
+        Return the name of the scenario.
+
+        Returns
+        -------
+        str
+            The name of the scenario, e.g. 'BOI2023'
+        """
+        return self.value

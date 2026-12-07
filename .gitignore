@@ -11,3 +11,15 @@ docs/reference
 .pixi
 *.egg-info
 .quarto/*
+hydranl/
+# local working notes for Claude Code
+CLAUDE.md
+test_databases_WBI2017/
+test_databases_BOI2023/
+pydra_tdm/
+hydranl_v292/
+Bevroren testresultaten/
+test_boi_databases/
+test_databases/
+test_databases - Copy/
+werkmap/

@@ -1,4 +1,4 @@
-__version__ = "0.0.14"
+__version__ = "0.1.0"
 #############################################################
 # pydra_core
 # Contact: n.vandervegt@hkv.nl
@@ -10,6 +10,7 @@ from .core.hbn import HBN
 
 # Enums
 from .common.enum import Breakwater
+from .common.enum import Scenario
 from .common.enum import WaterSystem
 
 # Other
@@ -21,6 +22,7 @@ __all__ = [
     "ExceedanceFrequencyLine",
     "HBN",
     "Breakwater",
+    "Scenario",
     "WaterSystem",
     "HRDatabase",
     "Location",

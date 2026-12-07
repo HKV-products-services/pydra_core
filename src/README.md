@@ -1,13 +1,14 @@
 # Pydra Core
 
-Pydra Core is a Python package containing (part of) the functionalities from Hydra-NL.
-Pydra was started as an experimental Python version of Hydra-NL, developed by HKV together with Rijkswaterstaat WVL.
+Pydra Core is a Python package containing (part of) the functionalities from Hydra-NL (v2.9.2).
 Pydra is maintained by HKV. For questions about how to use this package, contact `n.vandervegt@hkv.nl`.
+Please note Pydra is an experimental package and results may differ from Hydra-NL.
 
 Currently the following Hydra-NL functionalities are included:
 * Exceedance Frequency Lines (Based on marginal statistics)
 * HBN (Probabilistically Determined Required Crest Height)
 * Profiles (Run-up, Average overtopping discharge, HBN)
+* WBI2017 and BOI2023 support
 
 For the following water systems:
 * Non-Tidal Rivers (Bovenrivieren 01 Rijn, 02 Maas, 18 Maasvallei)

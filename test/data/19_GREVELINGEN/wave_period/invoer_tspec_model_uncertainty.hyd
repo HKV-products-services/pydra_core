@@ -1,0 +1,77 @@
+;------------algemeen------------
+USERNAME                     = 'pydra'
+VERSIE                       = '2.9'
+RELEASEDATUM                 = ''
+DATBER                       = '<DATE>'
+DBRVWTYPE                    = 1
+DBRVW                        = '<REPO>\test\data\19_GREVELINGEN\WBI2017_Grevelingen_25-4_v02.sqlite'
+ODBCRVW                      = 'pydra_meer_c11_grev_tm_ja'
+ODBCAANMAKEN                 = JA
+REGIO                        = 3
+LOCATIE                      = '25-04_0001_1_GM_dp077.2'
+XCOORDINAAT                  = 51495
+YCOORDINAAT                  = 423580
+UITVOERBESTAND               = '<RUN>\uitvoer.html'
+FACTOR_TP_TM                 = 1.1
+OVERZICHTNM                  = 'overzicht.txt'
+MEMO                         = ''
+MEER                         = 3
+MMIN                         = -0.23
+MMAX                         = 0.8
+MSTAP                        = 0.01
+MAFTOP                       = 0.8
+MEERPEIL_STIJGING            = 0
+DISCRSTAPAFVMP               = 12
+UMAX                         = 50.0
+MASTER                       = NEE
+USER                         = 0
+KLIMAATSCENARIO              = 0
+H_VERHOGING                  = 0
+REPAREER_M                   = JA
+;------------criterium------------
+BERTYPE                      = 7
+FREQ                         = 0.1
+FREQ                         = 0.01
+FREQ                         = 0.001
+FREQ                         = 0.0001
+FREQ                         = 1e-05
+XTRASTEUNPUNTEN              = 0
+HULPDIJKENMETHODE            = 0
+TABEL_FYSICA                 = NEE
+TRANSPOTWIND                 = '<HYDRANL>\data\invoer\Restant\Up2U\Up2U10capped_Bretschneider.dat'
+;------------aanvullingen------------
+BEREKENENILLUSTRATIEPUNTEN   = NEE
+UITRDK                       = NEE
+UITMK                        = NEE
+UITWK                        = NEE
+UITWR                        = NEE
+UITWRK                       = NEE
+UITGEG                       = NEE
+UITMMIN                      = -0.23
+UITMMAX                      = 0.8
+UITMSTAP                     = 0.1
+UITWMIN                      = 0
+UITWMAX                      = 40
+UITWSTAP                     = 4
+;------------onzekerheden----------
+ONZ_UIT_DB                   = JA
+ONZ_WATERSTAND               = NEE
+ONZ_GOLFHOOGTE               = NEE
+ONZ_GOLFPERIODE              = JA
+GP_ONZ_AANTAL                = 5
+;------------statistiek------------
+STAT_ONZ                     = JA
+NUNIEKEGEGEVENSBLOKKEN       = 1
+------------
+NGEGEVENSBLOK                = 18
+OVKANSM                      = '<REPO>\src\pydra_core\data\statistics\Meerpeil\Grevelingenmeer\Ovkans_Grevelingenmeer_piekmeerpeil_2017_metOnzHeid.txt'
+OVKANSU                      = '<REPO>\src\pydra_core\data\statistics\Windsnelheid\Schiphol\Ovkanswind_Schiphol_16sectoren_2017_metWindDrag_metOnzHeid.txt'
+KANSRNM                      = '<REPO>\src\pydra_core\data\statistics\Windrichting\Schiphol\Richtingskansen_Schiphol_2017.txt'
+KANSDNM                      = '<HYDRANL>\data\invoer\Restant\kansstormduur.txt'
+PW                           = 0
+TDMNM                        = '<REPO>\src\pydra_core\data\statistics\Topduur\Grevelingenmeer\Topduur_Grevelingenmeer_2017.txt'
+BASISDUUR                    = 10
+BLOKDUUR                     = 12
+IFHM                         = 100
+IFBM                         = 100
+TEKST                        = ''
